@@ -73,3 +73,104 @@ From the project root (where `package.json` lives):
 ```bash
 npm install
 npm run dev
+```
+
+Visit the local URL:
+
+```
+http://localhost:5173
+```
+If everything looks correct, stop the dev server:
+- Press `Ctrl + C` in the terminal.
+
+### 2. Install the Vercel CLI
+
+If you haven't installed it yet:
+
+```bash
+npm install -g vercel
+```
+
+### 3. Log in to Vercel
+
+```bash
+vercel login
+```
+
+Follow the instructions in your terminal (email linnk or GitHub authentication).
+
+### 4. First-time Deployment (Preview)
+From the project root folder (where `package.json` is located):
+
+```bash
+vercel
+```
+
+You will be prompted:
+
+**Link to existing project?**
+- If this is the first deployment: choose `No` --> `Create a new project`
+
+**Project name:**
+- Accept the default or type: `lunalunch`
+
+**Framewprk preset:**
+- Choose `Vite` if prompted
+
+**Build command / Output directory**
+- Build: `npm run build`
+- Output: `dist`
+
+After deployment you will receive a preview URL such as:
+
+```
+https://lunalunch-xyz.vercel.app
+```
+
+### 5. Production Deployment
+Once you're satisfied with the preview deployment:
+
+```bash
+vercel --prod
+```
+
+This creates (or updates) your production deployment, which becomes your main public URL.
+
+## Updating the Deployment
+
+**If using GitHub integration:
+- Push any changes to the connected branch (usually `main`)
+- Vercel automatically rebuilds and redeploys
+
+**If using the Vercel CLI:
+- Pull the latest code
+- Run the production deployment command again:
+
+```bash
+vercel --prod
+```
+
+## Troubleshooting
+
+**Build fails with "Command npm run build existed with 1"
+- Ensure dependencies are installed:
+```bash
+npm install
+```
+
+- Try building local:
+```bash
+npm run build
+```
+
+- Fix any errors shown before deploying again.
+
+**Blank page or 404 after deployment
+Verify:
+- **Framework:** `Vite`
+- **Output directory:** `dist`
+- Build completed successfully
+
+If problems persist, open the Vercel dashboard and review deployment logs:
+
+**Vercel Dashboard --> Project --> Deployments --> View Logs**
